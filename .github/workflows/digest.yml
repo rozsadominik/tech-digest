@@ -1,7 +1,7 @@
 name: daily-digest
 on:
   schedule:
-    - cron: "0 6 * * *"   
+    - cron: "32 9 * * *"
   workflow_dispatch:
 jobs:
   run:
