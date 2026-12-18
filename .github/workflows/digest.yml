@@ -1,7 +1,7 @@
 name: daily-digest
 on:
   schedule:
-    - cron: "7 12 * * *"
+    - cron: "0 6 * * *"   # 06:00 UTC every day; change to your preferred time
   workflow_dispatch:
 jobs:
   run:
@@ -12,10 +12,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install feedparser
-      - run: python tech_digest.py
+      - run: python ai_digest_email.py
         env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
