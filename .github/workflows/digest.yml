@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install feedparser
-      - run: python ai_digest_email.py
+      - run: python -u ai_digest_email.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
